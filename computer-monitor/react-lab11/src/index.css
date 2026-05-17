@@ -1,0 +1,147 @@
+/* --- Глобальные переменные и темы --- */
+:root {
+  /* Светлая тема (Ocean Breeze) */
+  --bg: #f8fafc;
+  --bg-card: #ffffff;
+  --text-main: #334155;
+  --text-bold: #0f172a;
+  --accent: #6366f1; /* Indigo */
+  --accent-soft: rgba(99, 102, 241, 0.1);
+  --border: #e2e8f0;
+  --code-bg: #f1f5f9;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  
+  /* Шрифты */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  
+  /* Настройки страницы */
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  color: var(--text-main);
+  background-color: var(--bg);
+  transition: all 0.3s ease;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f172a;
+    --bg-card: #1e293b;
+    --text-main: #94a3b8;
+    --text-bold: #f1f5f9;
+    --accent: #818cf8;
+    --accent-soft: rgba(129, 140, 248, 0.15);
+    --border: #334155;
+    --code-bg: #0f172a;
+    --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+  }
+}
+
+/* --- Базовые стили --- */
+* {
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  min-height: 100dvh;
+}
+
+/* --- Основной контейнер --- */
+#root {
+  width: 100%;
+  max-width: 1000px;
+  background: var(--bg-card);
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  padding: clamp(1rem, 5vw, 3rem);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* --- Заголовки --- */
+h1, h2, h3 {
+  color: var(--text-bold);
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+h1 {
+  /* Адаптивный размер шрифта от 32px до 64px */
+  font-size: clamp(2rem, 8vw, 4rem);
+  line-height: 1.1;
+  background: linear-gradient(135deg, var(--accent), #ec4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 1rem;
+}
+
+h2 {
+  font-size: clamp(1.25rem, 4vw, 1.75rem);
+  border-left: 4px solid var(--accent);
+  padding-left: 16px;
+}
+
+/* --- Текст и блоки --- */
+p {
+  font-size: 1.125rem;
+  max-width: 65ch; /* Оптимальная длина строки для чтения */
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--code-bg);
+  color: var(--accent);
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+/* --- Интерактивные элементы --- */
+.card {
+  padding: 2rem;
+  border-radius: 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+}
+
+/* Кнопки/Иконки соцсетей */
+.button-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  transition: 0.3s;
+}
+
+.button-icon:hover {
+  background: var(--accent);
+  color: white;
+  filter: drop-shadow(0 0 8px var(--accent));
+}
+
+/* Улучшение для мобильных устройств */
+@media (max-width: 768px) {
+  #root {
+    border: none;
+    padding: 20px;
+  }
+}
